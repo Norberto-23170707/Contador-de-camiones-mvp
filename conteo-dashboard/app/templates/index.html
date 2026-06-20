@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+
+{% block title %}Inicio{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-2">
+    <div>
+        <h1 class="h3 mb-1">Resumen del día</h1>
+        <p class="text-muted mb-0">{{ fecha.strftime('%d/%m/%Y') }}</p>
+    </div>
+    <button class="btn btn-outline-primary btn-sm" onclick="location.reload()">
+        <i class="bi bi-arrow-clockwise me-1"></i>Actualizar
+    </button>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-6 col-lg">
+        <div class="card stat-card h-100">
+            <div class="card-body">
+                <div class="stat-label">Camiones activos</div>
+                <div class="stat-value text-primary">{{ resumen.camiones_activos }}</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 col-lg">
+        <div class="card stat-card h-100">
+            <div class="card-body">
+                <div class="stat-label">Pasajeros hoy</div>
+                <div class="stat-value">{{ resumen.pasajeros_hoy }}</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 col-lg">
+        <div class="card stat-card h-100">
+            <div class="card-body">
+                <div class="stat-label">Subidas hoy</div>
+                <div class="stat-value text-success">{{ resumen.subidas_hoy }}</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 col-lg">
+        <div class="card stat-card h-100">
+            <div class="card-body">
+                <div class="stat-label">Bajadas hoy</div>
+                <div class="stat-value text-danger">{{ resumen.bajadas_hoy }}</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 col-lg">
+        <div class="card stat-card h-100">
+            <div class="card-body">
+                <div class="stat-label">Ocupación total</div>
+                <div class="stat-value text-info">{{ resumen.ocupacion_total }}</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-header bg-white">
+        <h2 class="h5 mb-0">Pasajeros por hora</h2>
+    </div>
+    <div class="card-body">
+        <canvas id="chartResumen" height="120"></canvas>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const data = {{ resumen.por_hora | tojson }};
+    initResumenChart('chartResumen', data);
+});
+</script>
+{% endblock %}

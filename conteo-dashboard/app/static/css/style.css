@@ -1,0 +1,62 @@
+:root {
+    --stat-radius: 0.75rem;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background-color: #f4f6f9;
+}
+
+main {
+    flex: 1;
+}
+
+.stat-card {
+    border: none;
+    border-radius: var(--stat-radius);
+    box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+}
+
+.stat-label {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #6c757d;
+    margin-bottom: 0.25rem;
+}
+
+.stat-value {
+    font-size: 1.75rem;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+@media (max-width: 576px) {
+    .stat-value {
+        font-size: 1.35rem;
+    }
+}
+
+.card {
+    border: none;
+    border-radius: var(--stat-radius);
+}
+
+.table th {
+    font-size: 0.85rem;
+    white-space: nowrap;
+}
+
+.navbar-brand {
+    font-size: 1.1rem;
+}
+
+.breadcrumb {
+    font-size: 0.9rem;
+}
+
+canvas {
+    max-height: 320px;
+}

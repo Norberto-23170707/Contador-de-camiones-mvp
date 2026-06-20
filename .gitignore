@@ -1,0 +1,11 @@
+.DS_Store
+.env
+*.pyc
+__pycache__/
+venv/
+.venv/
+*.pyo
+*.pyd
+.Python
+pip-log.txt
+pip-delete-this-directory.txt

@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+
+{% block title %}Reportes{% endblock %}
+
+{% block content %}
+<h1 class="h3 mb-4">Reportes</h1>
+
+<div class="card shadow-sm mb-4">
+    <div class="card-body">
+        <form method="get" action="/reportes" class="row g-3 align-items-end">
+            <div class="col-md-3">
+                <label for="fecha_inicio" class="form-label">Fecha inicial</label>
+                <input type="date" class="form-control" id="fecha_inicio" name="fecha_inicio"
+                       value="{{ fecha_inicio.isoformat() }}">
+            </div>
+            <div class="col-md-3">
+                <label for="fecha_final" class="form-label">Fecha final</label>
+                <input type="date" class="form-control" id="fecha_final" name="fecha_final"
+                       value="{{ fecha_final.isoformat() }}">
+            </div>
+            <div class="col-md-4">
+                <label for="camion_id" class="form-label">Camión</label>
+                <select class="form-select" id="camion_id" name="camion_id">
+                    <option value="">Todos los camiones</option>
+                    {% for c in camiones %}
+                    <option value="{{ c.id }}"{% if camion_id == c.id %} selected{% endif %}>
+                        {{ c.nombre }} ({{ c.placa }})
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-2">
+                <button type="submit" class="btn btn-primary w-100">
+                    <i class="bi bi-funnel me-1"></i>Filtrar
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+{% if filas %}
+<div class="table-responsive card shadow-sm">
+    <table class="table table-hover mb-0 align-middle">
+        <thead class="table-light">
+            <tr>
+                <th>Camión</th>
+                <th>Ruta</th>
+                <th class="text-end">Subidas</th>
+                <th class="text-end">Bajadas</th>
+                <th class="text-end">Ocup. máxima</th>
+                <th>Último dato</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for fila in filas %}
+            <tr>
+                <td>
+                    <span class="fw-medium">{{ fila.camion }}</span>
+                    <span class="text-muted small d-block">{{ fila.placa }}</span>
+                </td>
+                <td>{{ fila.ruta }}</td>
+                <td class="text-end text-success">{{ fila.subidas }}</td>
+                <td class="text-end text-danger">{{ fila.bajadas }}</td>
+                <td class="text-end fw-semibold">{{ fila.ocupacion_maxima }}</td>
+                <td>{{ fila.ultimo_dato.strftime('%d/%m/%Y %H:%M') }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% else %}
+<div class="alert alert-warning">
+    No hay datos para el rango y filtros seleccionados.
+</div>
+{% endif %}
+{% endblock %}

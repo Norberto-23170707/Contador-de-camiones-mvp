@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block title %}Camiones{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="h3 mb-0">Flota de camiones</h1>
+</div>
+
+{% if camiones %}
+<div class="table-responsive card shadow-sm">
+    <table class="table table-hover mb-0 align-middle">
+        <thead class="table-light">
+            <tr>
+                <th>Nombre</th>
+                <th>Placa</th>
+                <th>Ruta</th>
+                <th>Estado</th>
+                <th>Última conexión</th>
+                <th class="text-end">Ocupación</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in camiones %}
+            <tr>
+                <td class="fw-medium">{{ item.camion.nombre }}</td>
+                <td><span class="badge bg-secondary">{{ item.camion.placa }}</span></td>
+                <td>{{ item.camion.ruta_asignada or '—' }}</td>
+                <td>
+                    {% if item.camion.activo %}
+                    <span class="badge bg-success">Activo</span>
+                    {% else %}
+                    <span class="badge bg-secondary">Inactivo</span>
+                    {% endif %}
+                </td>
+                <td>
+                    {% if item.ultima_conexion %}
+                    {{ item.ultima_conexion.strftime('%d/%m/%Y %H:%M') }}
+                    {% else %}
+                    <span class="text-muted">Sin datos</span>
+                    {% endif %}
+                </td>
+                <td class="text-end fw-semibold">{{ item.ocupacion_actual }}</td>
+                <td class="text-end">
+                    <a href="/camiones/{{ item.camion.id }}" class="btn btn-sm btn-outline-primary">
+                        Ver detalle
+                    </a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% else %}
+<div class="alert alert-info">No hay camiones registrados.</div>
+{% endif %}
+{% endblock %}
